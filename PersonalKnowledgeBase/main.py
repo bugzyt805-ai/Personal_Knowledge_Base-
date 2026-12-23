@@ -46,6 +46,15 @@ def show_favorites():
         text="Your Favorite Notes"
     )
 
+# Save Button
+def save_note():
+    note_content = notes_area.get("1.0", "end-1c")
+    
+    if note_content.strip():
+        status_label.config(text="Note saved!")
+    else:
+        status_label.config(text="Please write something first")
+
 # Navigation Buttons
 dashboard_btn = tk.Button(
     sidebar,
@@ -118,5 +127,24 @@ notes_area = tk.Text(
 )
 
 notes_area.pack(pady=20)
+
+status_label = tk.Label(
+    workspace,
+    text="",
+    bg="#1e1e2e",
+    fg="white"
+)
+
+status_label.pack()
+
+save_btn = tk.Button(
+    workspace,
+    text="Save Note",
+    command=save_note
+)
+
+save_btn.pack(pady=10)
+
+
 # Run Application
 root.mainloop()
