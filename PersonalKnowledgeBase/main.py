@@ -1,5 +1,9 @@
 
 import tkinter as tk
+import sqlite3 
+
+#Database Connection
+connection = sqlite3.connect("knowledge.db")
 
 # Main Window
 root = tk.Tk()
@@ -35,14 +39,19 @@ def show_favorites():
 
 # Save Note Function
 def save_note():
+    note_title = title_entry.get()
     note_content = notes_area.get("1.0", "end-1c")
 
-    if note_content.strip():
+    if note_content.strip() and note_content.strip():
         status_label.config(text="Note saved!")
+        print("Title:", note_title)
+        print("Content:", note_content)
+
+        title_entry.delete(0, "end")
         notes_area.delete("1.0", "end")
     else:
         status_label.config(
-            text="Please write something first!"
+            text="Please write title and content!"
         )
 
 def clear_note():
@@ -84,7 +93,6 @@ dashboard_btn = tk.Button(
 )
 dashboard_btn.pack(fill="x", padx=15, pady=5)
 
-
 notes_btn = tk.Button(
     sidebar,
     text="Notes",
@@ -95,7 +103,6 @@ notes_btn = tk.Button(
     command=show_notes
 )
 notes_btn.pack(fill="x", padx=15, pady=5)
-
 
 code_btn = tk.Button(
     sidebar,
@@ -140,6 +147,15 @@ welcome_label = tk.Label(
 welcome_label.pack(pady=40)
 
 
+# Note Title
+title_entry = tk.Entry(
+    workspace,
+    width=60
+)
+title_entry.pack(pady=10)
+
+
+
 # Notes Text Area
 notes_area = tk.Text(
     workspace,
@@ -147,6 +163,7 @@ notes_area = tk.Text(
     height=15
 )
 notes_area.pack(pady=20)
+
 
 
 # Status Message
